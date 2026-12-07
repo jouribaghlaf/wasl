@@ -1,0 +1,110 @@
+@import '@fontsource/ibm-plex-sans-arabic/300.css';
+@import '@fontsource/ibm-plex-sans-arabic/400.css';
+@import '@fontsource/ibm-plex-sans-arabic/500.css';
+@import '@fontsource/ibm-plex-sans-arabic/600.css';
+@import '@fontsource/ibm-plex-sans-arabic/700.css';
+@import 'tailwindcss';
+
+/* ------------------------------------------------------------------
+   WASL design tokens. Brand values mirror src/config/app.config.ts.
+   ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, system-ui, sans-serif;
+
+  --color-brand-50: #f6f2fb;
+  --color-brand-100: #efe9f8;
+  --color-brand-200: #dccff0;
+  --color-brand-300: #c0a9e2;
+  --color-brand-400: #9b7bcd;
+  --color-brand-500: #7650b3;
+  --color-brand-600: #5e3a9a;
+  --color-brand-700: #4f2a84;
+  --color-brand-800: #3a1d63;
+  --color-brand-900: #281446;
+  --color-brand-950: #1d1630;
+
+  --color-accent-50: #e6f6f5;
+  --color-accent-100: #c6ecea;
+  --color-accent-500: #00a19a;
+  --color-accent-600: #008a84;
+  --color-accent-700: #006e69;
+
+  --color-ink-50: #f8f7fb;
+  --color-ink-100: #f1eff6;
+  --color-ink-200: #e4e1ec;
+  --color-ink-300: #cdc8d9;
+  --color-ink-400: #a8a2b8;
+  --color-ink-500: #7d7690;
+  --color-ink-600: #5d5670;
+  --color-ink-700: #463f58;
+  --color-ink-800: #2e2840;
+  --color-ink-900: #1d1630;
+
+  --color-success-50: #ecfdf3;
+  --color-success-600: #15803d;
+  --color-success-700: #166534;
+  --color-warning-50: #fff8eb;
+  --color-warning-500: #f59e0b;
+  --color-warning-600: #b45309;
+  --color-warning-700: #92400e;
+  --color-danger-50: #fef2f2;
+  --color-danger-600: #c2302b;
+  --color-danger-700: #a1241f;
+  --color-info-50: #eff5ff;
+  --color-info-600: #2563eb;
+  --color-info-700: #1d4ed8;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(29 22 48 / 0.04), 0 4px 16px -4px rgb(29 22 48 / 0.06);
+  --shadow-pop: 0 12px 40px -8px rgb(29 22 48 / 0.22);
+
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-rise: rise 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgb(79 42 132 / 0.35); }
+    100% { box-shadow: 0 0 0 12px rgb(79 42 132 / 0); }
+  }
+}
+
+@layer base {
+  html { font-family: var(--font-sans); color: var(--color-ink-900); background: var(--color-ink-50); }
+  /* The app shell is a fixed-height layout: never let the document scroll sideways (RTL focus/scrollIntoView). */
+  @media screen { html, body { overflow-x: clip; } }
+  body { margin: 0; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  :focus-visible { outline: 2px solid var(--color-brand-500); outline-offset: 2px; border-radius: 6px; }
+  ::selection { background: var(--color-brand-200); }
+  .num { font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .card { background: white; border: 1px solid var(--color-ink-200); border-radius: var(--radius-card); box-shadow: var(--shadow-card); }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-ink-300) transparent; }
+  .bg-grid {
+    background-image: radial-gradient(circle at 1px 1px, rgb(79 42 132 / 0.09) 1px, transparent 0);
+    background-size: 22px 22px;
+  }
+}
+
+/* React Flow attribution & controls in brand style */
+.react-flow__attribution { display: none; }
+.react-flow__controls { box-shadow: var(--shadow-card) !important; border-radius: 10px; overflow: hidden; border: 1px solid var(--color-ink-200); }
+.react-flow__controls-button { border-bottom-color: var(--color-ink-200) !important; }
+.react-flow__minimap { border-radius: 10px; overflow: hidden; border: 1px solid var(--color-ink-200); box-shadow: var(--shadow-card); }
+
+@media print {
+  aside, header, .no-print { display: none !important; }
+  main { padding: 0 !important; }
+}

@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-ssr
+*.local
+.env
+.env.*
+!.env.example
+server/database/*.db
+server/database/*.db-*
+test-results
+playwright-report
+coverage
+*.log
+.DS_Store
+release/
+*.db
