@@ -1,7 +1,7 @@
 # Limitations
 
 * **Synthetic data.** All 105 seed complaints, ground-truth labels and operational records were written for the prototype. Metrics (Precision 1.00 / Recall 0.82 / F1 0.90 on the held-out split) show the method works on unseen groups *of the same style*; they do not predict accuracy on real, noisier complaints.
-* **Not a neural model.** The default semantic layer is a lexicon of operational concepts plus hashed character n-grams. It handles the vocabulary it knows; unseen dialect phrasing, typos and long narratives will reduce recall. The `EmbeddingProvider` interface is ready for a local Arabic embedding model (not bundled — no model download was possible in the build environment).
+* **Not a neural model.** The default semantic layer is a lexicon of operational concepts plus hashed character n-grams. It handles the vocabulary it knows; unseen dialect phrasing, typos and long narratives will reduce recall. The `EmbeddingProvider` interface is ready for a local Arabic embedding model (not bundled in this prototype).
 * **Root causes are hypotheses.** They come from a hand-built service-dependency graph; they must be verified with operational data and human judgement.
 * **Recommendations** are retrieved from a small fictional knowledge base; they are not official procedures.
 * **Impact monitoring** combines recorded complaints with clearly-labelled simulated projections.

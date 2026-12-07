@@ -9,6 +9,8 @@
   <p>Elm hackathon · Track: «ذكاء التشغيل وتكامل منظومة الحج والعمرة»</p>
 </div>
 
+[![CI](https://github.com/jouribaghlaf/wasl/actions/workflows/ci.yml/badge.svg)](https://github.com/jouribaghlaf/wasl/actions/workflows/ci.yml)
+
 **Live demo:** https://wasl-hajj-intelligence.vercel.app · [QR code](docs/qr/wasl-vercel-qr.png)
 
 > **Disclaimer.** Independent hackathon prototype. It is **not** an official product of Elm or of the Ministry of Hajj and Umrah and has **no** connection to any real CRM. All data is fictional and all procedures and actions are simulated. [Arabic README](README.ar.md)
@@ -39,6 +41,10 @@ An AI layer **on top of** the CRM (it does not replace it):
 More in [`docs/screenshots`](docs/screenshots).
 
 ## Quick start
+
+```bash
+git clone https://github.com/jouribaghlaf/wasl.git && cd wasl
+```
 
 ```bash
 npm install
@@ -118,8 +124,6 @@ See [docs/limitations.md](docs/limitations.md). In short: synthetic data, lexico
 | رفال أحمد زين الدين | AI | AI engine and semantic analysis |
 | غدير سامي نفادي | AI | Data analysis, relationship discovery, model evaluation |
 | رغد عناد الشريف | Computer Science | System development, interfaces, technical integration |
-
-> Team details are included as provided for the hackathon. Confirm every member's consent before making this repository public.
 
 ## Logos
 

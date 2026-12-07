@@ -20,7 +20,7 @@ Output: `dist/`. Open `http://localhost:4173`.
 
 ## Static hosting (free tiers)
 
-Config files are included; **no deployment has been made from this build** (the build environment had no network access to Vercel/Netlify and no account credentials). Deploying publicly requires the project owner's approval and their own login.
+The prototype is live on Vercel: **https://wasl-hajj-intelligence.vercel.app** (static build, no backend). Config files for both hosts are included.
 
 | Host | File | Notes |
 |---|---|---|
